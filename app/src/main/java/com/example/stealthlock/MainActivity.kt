@@ -22,12 +22,23 @@ class MainActivity : AppCompatActivity() {
             setPadding(64, 64, 64, 64)
         }
 
-        val toggleSwitch = Switch(this).apply {
-            text = "Allow Installations  "
+        val apkSwitch = Switch(this).apply {
+            text = "Allow APK Installs  "
             textSize = 20f
-            isChecked = prefs.getBoolean("allow_installs", false)
+            setPadding(0, 0, 0, 48)
+            isChecked = prefs.getBoolean("allow_apk", false)
             setOnCheckedChangeListener { _, isChecked ->
-                prefs.edit().putBoolean("allow_installs", isChecked).apply()
+                prefs.edit().putBoolean("allow_apk", isChecked).apply()
+            }
+        }
+
+        val playStoreSwitch = Switch(this).apply {
+            text = "Allow Play Store  "
+            textSize = 20f
+            setPadding(0, 0, 0, 64)
+            isChecked = prefs.getBoolean("allow_play_store", true)
+            setOnCheckedChangeListener { _, isChecked ->
+                prefs.edit().putBoolean("allow_play_store", isChecked).apply()
             }
         }
 
@@ -38,7 +49,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        layout.addView(toggleSwitch)
+        layout.addView(apkSwitch)
+        layout.addView(playStoreSwitch)
         layout.addView(serviceBtn)
         setContentView(layout)
     }
